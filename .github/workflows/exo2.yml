@@ -17,7 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: 'Check File Existence'
-        uses: thebinaryfelix/check-file-existence-action@v2.0.0
+        uses: thebinaryfelix/check-file-existence-action@2.0.0
         with:
           files: 'dist/index.html'
       - uses: actions/upload-artifact@v7
