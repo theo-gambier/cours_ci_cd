@@ -1,0 +1,29 @@
+name: exo2.yml
+on:
+
+jobs:
+  exo2:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.18.0
+      - uses: actions/cache@v5
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: npm run build
+      - name: 'Check File Existence'
+        uses: thebinaryfelix/check-file-existence-action@vX.X.X # check the latest release
+        with:
+          files: 'dist/index.html'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: dist/
+      - if: always()
+        run: |
+          echo "Commit: ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Status: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
