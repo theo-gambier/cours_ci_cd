@@ -1,0 +1,27 @@
+{
+  "name": "cours_ci_cd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theo-gambier/cours_ci_cd.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/theo-gambier/cours_ci_cd/issues"
+  },
+  "homepage": "https://github.com/theo-gambier/cours_ci_cd#readme",
+  "dependencies": {
+    "vite": "^8.3.1"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.11"
+  }
+}
