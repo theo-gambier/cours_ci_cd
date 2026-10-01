@@ -19,9 +19,6 @@
     "url": "https://github.com/theo-gambier/cours_ci_cd/issues"
   },
   "homepage": "https://github.com/theo-gambier/cours_ci_cd#readme",
-  "dependencies": {
-    "vite": "^8.3.1"
-  },
   "devDependencies": {
     "vitest": "^4.1.11"
   }
