@@ -19,10 +19,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24.18.0
-      - uses: actions/cache@v5
-        with:
-          path: ~/.npm
-          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          cache: npm
       - run: npm ci
       - run: npm run build
       - name: 'Check File Existence'
@@ -50,6 +47,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+          cache: npm
       - run: npm ci
       - uses: actions/download-artifact@v8.0.1
         with:
